@@ -1,0 +1,59 @@
+# Turtle Controller - ROS2 小海龟自动运动与遥控项目
+
+基于 ROS2 Humble 的小海龟自动运动控制项目，支持自动避障、正弦/方波运动模式、键盘遥控、服务切换模式、YAML 参数配置、Launch 一键启动。
+
+## 功能清单
+- 自动前进（正弦曲线 / 方波模式）
+- 边界避障，碰到墙壁自动转向
+- 服务端 / 客户端模式切换（1=正弦，2=方波）
+- WASD 键盘遥控小海龟
+- YAML 配置速度、角速度、避障阈值
+- Launch 一键启动所有节点
+
+## 平台
+- ROS2 Humble
+- Ubuntu 22.04
+
+## 编译与运行
+
+### 1. 编译
+```bash
+cd ~/ROS
+colcon build --packages-select turtle_project
+source install/setup.bash
+
+
+##一键启动launch
+ros2 launch turtle_project turtle_start.launch.py
+
+
+
+##单独启动remote遥控器
+ros2 run turtle_project turtle_remote
+
+
+
+##使用说明
+
+    W/S：前进 / 后退
+    A/D：左转 / 右转
+    1：切换正弦模式
+    2：切换方波模式
+    小海龟碰到边界会自动避障
+
+节点说明
+
+    turtle_controller：自动运动 + 模式服务端
+    turtle_remote：键盘遥控 + 模式客户端
+    turtlesim_node：小海龟界面
+
+配置文件
+
+    config/turtle_config.yaml 可配置：
+        线速度
+        角速度
+        避障阈值
+
+
+
+##bug:自动避障还有点问题没修复

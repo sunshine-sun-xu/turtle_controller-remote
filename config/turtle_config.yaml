@@ -1,0 +1,6 @@
+turtle_controller:
+  ros__parameters:
+    linear_speed: 1.2
+    angular_speed: 1.0
+    obstacle_threshold: 1.5
+
